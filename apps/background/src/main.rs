@@ -1,3 +1,4 @@
 fn main() {
-    println!("NOVA SHIELD background host: service IPC integration is scheduled for milestone 3.");
+    eprintln!("NOVA SHIELD background host is not connected to the service yet.");
+    eprintln!("No tray action or protection state is simulated in this build.");
 }
