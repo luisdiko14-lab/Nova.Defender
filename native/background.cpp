@@ -14,7 +14,7 @@ static LRESULT CALLBACK TrayProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     if (msg==WM_CREATE) {
         tray={}; tray.cbSize=sizeof(tray); tray.hWnd=hwnd; tray.uID=TRAY_ID;
         tray.uFlags=NIF_MESSAGE|NIF_ICON|NIF_TIP; tray.uCallbackMessage=TRAY_MESSAGE;
-        tray.hIcon=LoadIconW(nullptr,IDI_SHIELD);
+        tray.hIcon=LoadIconW(nullptr,IDI_APPLICATION);
         lstrcpynW(tray.szTip,L"NOVA SHIELD - preview host (no active protection)",_countof(tray.szTip));
         if (!Shell_NotifyIconW(NIM_ADD,&tray)) {
             MessageBoxW(hwnd,L"Windows could not create the NOVA notification icon.",L"NOVA SHIELD",MB_ICONWARNING);
