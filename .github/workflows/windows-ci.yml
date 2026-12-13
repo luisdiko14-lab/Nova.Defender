@@ -30,7 +30,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
-          Copy-Item target/release/nova-defender-desktop.exe dist/Nova.Defender.exe
+          Copy-Item target/release/nova_defender_desktop.exe dist/Nova.Defender.exe
           Copy-Item target/release/novadefenderbackground.exe dist/novadefenderbackground.exe
           Copy-Item target/release/novadefenderservices.exe dist/novadefenderservices.exe
       - name: Upload build artifacts
