@@ -28,17 +28,19 @@ jobs:
         run: cargo fmt --all -- --check
       - name: Run tests
         run: cargo test --workspace --all-targets
-      - name: Build release executables
-        run: cargo build --workspace --release
+      - name: Configure native C++ Windows applications
+        run: cmake -S native -B build/native -A x64
+      - name: Build native C++ Windows applications
+        run: cmake --build build/native --config Release --parallel
       - name: Stage executables
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
           New-Item -ItemType Directory -Force dist | Out-Null
           $binaries = @(
-            @{ Source = "target/release/nova-defender-desktop.exe"; Destination = "Nova.Defender.exe" },
-            @{ Source = "target/release/novadefenderbackground.exe"; Destination = "novadefenderbackground.exe" },
-            @{ Source = "target/release/novadefenderservices.exe"; Destination = "novadefenderservices.exe" }
+            @{ Source = "build/native/Release/Nova.Defender.exe"; Destination = "Nova.Defender.exe" },
+            @{ Source = "build/native/Release/novadefenderbackground.exe"; Destination = "novadefenderbackground.exe" },
+            @{ Source = "build/native/Release/novadefenderservices.exe"; Destination = "novadefenderservices.exe" }
           )
           foreach ($binary in $binaries) {
             if (!(Test-Path $binary.Source -PathType Leaf)) {
